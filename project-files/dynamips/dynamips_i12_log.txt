@@ -1,0 +1,25 @@
+Jan 07 10:40:25.362 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jan 07 10:40:25.362 HYPERVISOR: Started on IP = localhost, TCP port = 57695.
+Jan 07 10:40:25.844 HYPERVISOR: exec_cmd: hypervisor version 
+Jan 07 10:40:25.846 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips 
+Jan 07 10:40:25.846 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips
+Jan 07 10:40:25.847 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\24e0b7b3-142a-432a-8f97-16334dd1f62c 
+Jan 07 10:40:25.856 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\24e0b7b3-142a-432a-8f97-16334dd1f62c
+Jan 07 10:40:25.857 HYPERVISOR: exec_cmd: vm create R12 12 c7200 
+Jan 07 10:40:25.861 VM: VM R12 created.
+Jan 07 10:40:25.864 HYPERVISOR: exec_cmd: vm set_con_tcp_port R12 5011 
+Jan 07 10:40:25.865 HYPERVISOR: exec_cmd: c7200 get_mac_addr R12 
+Jan 07 10:40:25.865 HYPERVISOR: exec_cmd: vm get_status R12 
+Jan 07 10:40:25.866 HYPERVISOR: exec_cmd: vm slot_add_binding R12 0 0 C7200-IO-FE 
+Jan 07 10:40:25.868 HYPERVISOR: exec_cmd: vm set_disk0 R12 0 
+Jan 07 10:40:25.870 HYPERVISOR: exec_cmd: vm set_exec_area R12 64 
+Jan 07 10:40:25.873 HYPERVISOR: exec_cmd: vm set_ios R12 C:/Users/tungd/GNS3/images/IOS/c7200-advipservicesk9-mz.152-4.S5.image 
+Jan 07 10:40:25.874 HYPERVISOR: exec_cmd: c7200 set_mac_addr R12 ca0c.a7f8.0000 
+Jan 07 10:40:25.877 HYPERVISOR: exec_cmd: vm set_nvram R12 512 
+Jan 07 10:40:25.878 HYPERVISOR: exec_cmd: vm set_ram R12 512 
+Jan 07 10:40:25.880 HYPERVISOR: exec_cmd: vm get_status R12 
+Jan 07 10:40:25.880 HYPERVISOR: exec_cmd: vm slot_add_binding R12 1 0 PA-GE 
+Jan 07 10:40:25.882 HYPERVISOR: exec_cmd: vm get_status R12 
+Jan 07 10:40:25.883 HYPERVISOR: exec_cmd: vm slot_add_binding R12 2 0 PA-GE 
+Jan 07 10:40:25.885 HYPERVISOR: exec_cmd: vm get_status R12 
+Jan 07 10:40:25.885 HYPERVISOR: exec_cmd: vm slot_add_binding R12 3 0 PA-GE 

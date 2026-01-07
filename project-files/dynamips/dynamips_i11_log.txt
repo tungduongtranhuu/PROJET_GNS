@@ -1,0 +1,25 @@
+Jan 07 10:40:24.695 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jan 07 10:40:24.695 HYPERVISOR: Started on IP = localhost, TCP port = 57692.
+Jan 07 10:40:25.204 HYPERVISOR: exec_cmd: hypervisor version 
+Jan 07 10:40:25.206 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips 
+Jan 07 10:40:25.207 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips
+Jan 07 10:40:25.207 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\7945c464-c3e1-438f-ba07-2248d164b0e9 
+Jan 07 10:40:25.217 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\7945c464-c3e1-438f-ba07-2248d164b0e9
+Jan 07 10:40:25.218 HYPERVISOR: exec_cmd: vm create R11 11 c7200 
+Jan 07 10:40:25.220 VM: VM R11 created.
+Jan 07 10:40:25.222 HYPERVISOR: exec_cmd: vm set_con_tcp_port R11 5010 
+Jan 07 10:40:25.222 HYPERVISOR: exec_cmd: c7200 get_mac_addr R11 
+Jan 07 10:40:25.223 HYPERVISOR: exec_cmd: vm get_status R11 
+Jan 07 10:40:25.224 HYPERVISOR: exec_cmd: vm slot_add_binding R11 0 0 C7200-IO-FE 
+Jan 07 10:40:25.226 HYPERVISOR: exec_cmd: vm set_disk0 R11 0 
+Jan 07 10:40:25.228 HYPERVISOR: exec_cmd: vm set_exec_area R11 64 
+Jan 07 10:40:25.231 HYPERVISOR: exec_cmd: vm set_ios R11 C:/Users/tungd/GNS3/images/IOS/c7200-advipservicesk9-mz.152-4.S5.image 
+Jan 07 10:40:25.232 HYPERVISOR: exec_cmd: c7200 set_mac_addr R11 ca0b.90e4.0000 
+Jan 07 10:40:25.234 HYPERVISOR: exec_cmd: vm set_nvram R11 512 
+Jan 07 10:40:25.235 HYPERVISOR: exec_cmd: vm set_ram R11 512 
+Jan 07 10:40:25.237 HYPERVISOR: exec_cmd: vm get_status R11 
+Jan 07 10:40:25.238 HYPERVISOR: exec_cmd: vm slot_add_binding R11 1 0 PA-GE 
+Jan 07 10:40:25.240 HYPERVISOR: exec_cmd: vm get_status R11 
+Jan 07 10:40:25.240 HYPERVISOR: exec_cmd: vm slot_add_binding R11 2 0 PA-GE 
+Jan 07 10:40:25.242 HYPERVISOR: exec_cmd: vm get_status R11 
+Jan 07 10:40:25.243 HYPERVISOR: exec_cmd: vm slot_add_binding R11 3 0 PA-GE 

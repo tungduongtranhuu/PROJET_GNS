@@ -1,0 +1,25 @@
+Jan 07 10:40:22.844 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jan 07 10:40:22.844 HYPERVISOR: Started on IP = localhost, TCP port = 57682.
+Jan 07 10:40:23.340 HYPERVISOR: exec_cmd: hypervisor version 
+Jan 07 10:40:23.342 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips 
+Jan 07 10:40:23.342 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips
+Jan 07 10:40:23.343 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\8fce1731-a3cf-4d3c-9b75-291671b81282 
+Jan 07 10:40:23.344 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\8fce1731-a3cf-4d3c-9b75-291671b81282
+Jan 07 10:40:23.345 HYPERVISOR: exec_cmd: vm create R8 8 c7200 
+Jan 07 10:40:23.348 VM: VM R8 created.
+Jan 07 10:40:23.349 HYPERVISOR: exec_cmd: vm set_con_tcp_port R8 5007 
+Jan 07 10:40:23.350 HYPERVISOR: exec_cmd: c7200 get_mac_addr R8 
+Jan 07 10:40:23.351 HYPERVISOR: exec_cmd: vm get_status R8 
+Jan 07 10:40:23.351 HYPERVISOR: exec_cmd: vm slot_add_binding R8 0 0 C7200-IO-FE 
+Jan 07 10:40:23.353 HYPERVISOR: exec_cmd: vm set_disk0 R8 0 
+Jan 07 10:40:23.354 HYPERVISOR: exec_cmd: vm set_exec_area R8 64 
+Jan 07 10:40:23.357 HYPERVISOR: exec_cmd: vm set_ios R8 C:/Users/tungd/GNS3/images/IOS/c7200-advipservicesk9-mz.152-4.S5.image 
+Jan 07 10:40:23.359 HYPERVISOR: exec_cmd: c7200 set_mac_addr R8 ca08.6eac.0000 
+Jan 07 10:40:23.360 HYPERVISOR: exec_cmd: vm set_nvram R8 512 
+Jan 07 10:40:23.362 HYPERVISOR: exec_cmd: vm set_ram R8 512 
+Jan 07 10:40:23.364 HYPERVISOR: exec_cmd: vm get_status R8 
+Jan 07 10:40:23.364 HYPERVISOR: exec_cmd: vm slot_add_binding R8 1 0 PA-GE 
+Jan 07 10:40:23.366 HYPERVISOR: exec_cmd: vm get_status R8 
+Jan 07 10:40:23.367 HYPERVISOR: exec_cmd: vm slot_add_binding R8 2 0 PA-GE 
+Jan 07 10:40:23.369 HYPERVISOR: exec_cmd: vm get_status R8 
+Jan 07 10:40:23.369 HYPERVISOR: exec_cmd: vm slot_add_binding R8 3 0 PA-GE 

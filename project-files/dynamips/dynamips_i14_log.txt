@@ -1,0 +1,25 @@
+Jan 07 10:40:26.593 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jan 07 10:40:26.594 HYPERVISOR: Started on IP = localhost, TCP port = 57701.
+Jan 07 10:40:27.090 HYPERVISOR: exec_cmd: hypervisor version 
+Jan 07 10:40:27.091 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips 
+Jan 07 10:40:27.091 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips
+Jan 07 10:40:27.092 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\32413391-2d8f-4540-9694-14a56a427357 
+Jan 07 10:40:27.092 GENERAL: working_dir=C:\Users\tungd\GNS3\projects\PROJETNEWGNS\project-files\dynamips\32413391-2d8f-4540-9694-14a56a427357
+Jan 07 10:40:27.093 HYPERVISOR: exec_cmd: vm create R14 14 c7200 
+Jan 07 10:40:27.095 VM: VM R14 created.
+Jan 07 10:40:27.097 HYPERVISOR: exec_cmd: vm set_con_tcp_port R14 5014 
+Jan 07 10:40:27.098 HYPERVISOR: exec_cmd: c7200 get_mac_addr R14 
+Jan 07 10:40:27.098 HYPERVISOR: exec_cmd: vm get_status R14 
+Jan 07 10:40:27.099 HYPERVISOR: exec_cmd: vm slot_add_binding R14 0 0 C7200-IO-FE 
+Jan 07 10:40:27.100 HYPERVISOR: exec_cmd: vm set_disk0 R14 0 
+Jan 07 10:40:27.102 HYPERVISOR: exec_cmd: vm set_exec_area R14 64 
+Jan 07 10:40:27.103 HYPERVISOR: exec_cmd: vm set_ios R14 C:/Users/tungd/GNS3/images/IOS/c7200-advipservicesk9-mz.152-4.S5.image 
+Jan 07 10:40:27.104 HYPERVISOR: exec_cmd: c7200 set_mac_addr R14 ca0e.91c0.0000 
+Jan 07 10:40:27.105 HYPERVISOR: exec_cmd: vm set_nvram R14 512 
+Jan 07 10:40:27.107 HYPERVISOR: exec_cmd: vm set_ram R14 512 
+Jan 07 10:40:27.109 HYPERVISOR: exec_cmd: vm get_status R14 
+Jan 07 10:40:27.109 HYPERVISOR: exec_cmd: vm slot_add_binding R14 1 0 PA-GE 
+Jan 07 10:40:27.111 HYPERVISOR: exec_cmd: vm get_status R14 
+Jan 07 10:40:27.111 HYPERVISOR: exec_cmd: vm slot_add_binding R14 2 0 PA-GE 
+Jan 07 10:40:27.113 HYPERVISOR: exec_cmd: vm get_status R14 
+Jan 07 10:40:27.114 HYPERVISOR: exec_cmd: vm slot_add_binding R14 3 0 PA-GE 

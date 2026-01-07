@@ -1,0 +1,41 @@
+A. Cấu hình Hạ tầng & IPv6
+
+ipv6 unicast-routing: Bật tính năng định tuyến gói tin IPv6 trên router.
+
+interface Loopback0: Địa chỉ định danh của router (2001:100:111::1). Cổng ảo này cực kỳ quan trọng vì nó luôn "Up", dùng làm nguồn để thiết lập các kết nối BGP ổn định.
+
+
+ipv6 address ...: Gán địa chỉ IPv6 cho các cổng vật lý để kết nối với router láng giềng (R2, R4, R5) theo sơ đồ mạng.
+
+B. Định tuyến nội vùng (IGP - RIPng)
+ipv6 rip ASX enable: Bạn kích hoạt giao thức RIPv6 trên từng interface. Router sẽ trao đổi thông tin về các mạng con trực tiếp với các router láng giềng trong cùng một AS.
+
+
+ipv6 router rip ASX & redistribute connected: Khai báo tiến trình RIP tên là ASX và ra lệnh cho nó quảng bá tất cả các mạng đang kết nối trực tiếp vào bảng định tuyến toàn cục.
+
+C. Định tuyến liên vùng (iBGP Full-mesh)
+Đây là phần quan trọng nhất để các router trong AS 111 có thể trao đổi mạng IPv6 với nhau:
+
+
+router bgp 111: Khai báo router thuộc Hệ quản tự trị (AS) số 111.
+
+
+bgp router-id 1.1.1.1: Gán một mã số định danh duy nhất cho router trong mạng BGP.
+
+
+neighbor ... update-source Loopback0: Yêu cầu router sử dụng địa chỉ Loopback để thiết lập kết nối BGP thay vì dùng địa chỉ cổng vật lý (tăng tính ổn định).
+
+
+address-family ipv6: Nơi thực hiện các cấu hình dành riêng cho mạng IPv6.
+
+
+network 2001:100:111::1/128: Quảng bá mạng Loopback của chính mình vào BGP để các router ở AS khác có thể thấy.
+
+
+activate: Kích hoạt việc trao đổi tiền tố IPv6 với các láng giềng.
+
+
+send-community: Cho phép truyền các thẻ "Community" (quan trọng để thực hiện chính sách BGP Policy 3.4.1).
+
+
+next-hop-self: Buộc router phải ghi đè địa chỉ Next-hop bằng chính nó khi quảng bá mạng cho láng giềng iBGP, đảm bảo các router bên trong có thể tìm được đường đi ra ngoài.
