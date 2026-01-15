@@ -1,0 +1,103 @@
+hostname {{ hostname }}
+!
+ipv6 unicast-routing
+!
+! === CONFIGURATION IGP (RIP/OSPF) ===
+{% for intf, ip in interfaces.items() %}
+interface {{ intf }}
+ ipv6 address {{ ip }}
+ ipv6 enable
+ {% if igp == 'rip' %}ipv6 rip {{ as_number }} enable{% endif %}
+ {% if igp == 'ospf' %}ipv6 ospf 1 area 0{% endif %}
+ no shutdown
+!
+{% endfor %}
+!
+interface Loopback0
+ ipv6 address {{ loopback }}
+ ipv6 enable
+ {% if igp == 'rip' %}ipv6 rip {{ as_number }} enable{% endif %}
+ {% if igp == 'ospf' %}ipv6 ospf 1 area 0{% endif %}
+!
+{% if igp == 'ospf' %}
+ipv6 router ospf 1
+ router-id {{ router_id }}
+{% elif igp == 'rip' %}
+ipv6 router rip {{ as_number }}
+ redistribute connected
+{% endif %}
+! === FIN IGP ===
+
+{% if enable_bgp %}
+! === CONFIGURATION BGP ===
+router bgp {{ as_number }}
+ bgp router-id {{ router_id }}
+ no bgp default ipv4-unicast
+ ! --- Voisins iBGP (Full-mesh) ---
+ {% for neighbor in ibgp_neighbors %}
+ neighbor {{ neighbor }} remote-as {{ as_number }}
+ neighbor {{ neighbor }} update-source Loopback0
+ {% endfor %}
+ !
+ ! --- Voisins eBGP (Inter-AS) ---
+ {% if bgp_type == 'ebgp_edge' %}
+ {% for e_ip, e_data in ebgp_neighbors.items() %}
+ neighbor {{ e_ip }} remote-as {{ e_data.remote_as }}
+ {% endfor %}
+ {% endif %}
+ !
+ address-family ipv6 unicast
+  network {{ loopback }}
+  ! Activation des voisins iBGP et forçage du Next-hop vers soi-même
+  {% for neighbor in ibgp_neighbors %}
+  neighbor {{ neighbor }} activate
+  neighbor {{ neighbor }} next-hop-self
+  neighbor {{ neighbor }} send-community
+  {% endfor %}
+  !
+  ! Activation des voisins eBGP et application des politiques économiques (Req 3.4.1)
+  {% if bgp_type == 'ebgp_edge' %}
+  {% for e_ip, e_data in ebgp_neighbors.items() %}
+  neighbor {{ e_ip }} activate
+  neighbor {{ e_ip }} send-community
+  neighbor {{ e_ip }} route-map RM_IN_{{ e_data.relation }} in
+  neighbor {{ e_ip }} route-map RM_OUT_{{ e_data.relation }} out
+  {% endfor %}
+  {% endif %}
+ exit-address-family
+! === FIN BGP ===
+{% endif %}
+
+{% if bgp_type == 'ebgp_edge' %}
+! --- POLITIQUES BGP (Requirement 3.4.1) --- 
+! Règles entrantes : Attribution de la Local Preference selon la relation
+route-map RM_IN_customer permit 10
+ set local-preference 200
+ set community {{ as_number }}:1
+route-map RM_IN_peer permit 10
+ set local-preference 150
+ set community {{ as_number }}:2
+route-map RM_IN_provider permit 10
+ set local-preference 100
+ set community {{ as_number }}:3
+
+! Règles sortantes : Filtrage des routes (Export Policy)
+ip community-list 1 permit {{ as_number }}:1
+
+route-map RM_OUT_provider permit 10
+ match community 1
+route-map RM_OUT_provider permit 20
+ ! Autoriser l'annonce de ses propres réseaux internes
+
+route-map RM_OUT_peer permit 10
+ match community 1
+route-map RM_OUT_peer permit 20
+ ! Autoriser l'annonce de ses propres réseaux internes vers le pair
+
+route-map RM_OUT_customer permit 10
+ ! Par défaut, autoriser le client à recevoir toutes les routes
+{% endif %}
+!
+do write memory
+!
+end
